@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NetScope is an interactive introduction to computer networks." />
+    <title>NetScope | Computer Networks Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="NetScope home"><span class="brand-mark">N</span> NetScope</a>
+      <nav aria-label="Main navigation">
+        <a href="#lab">Packet lab</a>
+        <a href="#layers">OSI layers</a>
+        <a href="#subnet">Subnetting</a>
+      </nav>
+      <span class="course-tag">Computer Networks</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Learn by tracing</p>
+          <h1>Follow a packet.<br /><em>Understand the network.</em></h1>
+          <p class="lede">A compact lab for the concepts between your first ping and your first subnet: DNS, TCP, routing, the OSI model, and IPv4 addressing.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#lab">Launch packet lab <span aria-hidden="true">→</span></a>
+            <a class="button quiet" href="#subnet">Try subnetting</a>
+          </div>
+          <div class="concept-row" aria-label="Topics covered">
+            <span>DNS</span><span>TCP</span><span>Routing</span><span>IPv4</span>
+          </div>
+        </div>
+        <div class="hero-diagram" aria-label="Diagram of a laptop connecting through a router and the internet to a server">
+          <div class="diagram-glow"></div>
+          <div class="topology-line line-one"></div><div class="topology-line line-two"></div>
+          <div class="network-node laptop"><span class="node-icon">▣</span><b>Your device</b><small>192.168.1.24</small></div>
+          <div class="network-node router"><span class="node-icon">⌁</span><b>Router</b><small>192.168.1.1</small></div>
+          <div class="network-node cloud"><span class="node-icon">☁</span><b>Internet</b><small>8.8.8.8</small></div>
+          <div class="network-node server"><span class="node-icon">▤</span><b>Web server</b><small>93.184.216.34</small></div>
+          <div class="floating-packet"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <section class="progress-strip" aria-label="Learning path">
+        <span class="progress-label">Your learning path</span>
+        <ol>
+          <li class="active"><span>01</span> Packet journey</li>
+          <li><span>02</span> OSI layers</li>
+          <li><span>03</span> Subnet math</li>
+        </ol>
+      </section>
+
+      <section id="lab" class="section packet-lab">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 — Packet journey</p><h2>Send a request across a network</h2></div>
+          <p>Press send and watch a browser request travel from a local device to a web server. Each stop reveals a real networking job.</p>
+        </div>
+        <div class="lab-grid">
+          <article class="simulator-panel">
+            <div class="simulator-toolbar">
+              <div><span class="status-dot" id="connectionDot"></span><span id="connectionLabel">Ready to send</span></div>
+              <label>Speed <select id="speedSelect" aria-label="Simulation speed"><option value="900">Relaxed</option><option value="500" selected>Normal</option><option value="220">Fast</option></select></label>
+            </div>
+            <div class="network-scene" id="networkScene" aria-label="Network route animation">
+              <div class="route route-a"></div><div class="route route-b"></div><div class="route route-c"></div>
+              <button class="scene-node local active" data-node="local" type="button"><span>01</span><b>Client</b><small>Browser</small></button>
+              <button class="scene-node dns" data-node="dns" type="button"><span>02</span><b>DNS</b><small>Name lookup</small></button>
+              <button class="scene-node gateway" data-node="gateway" type="button"><span>03</span><b>Gateway</b><small>Router</small></button>
+              <button class="scene-node web" data-node="web" type="button"><span>04</span><b>Server</b><small>HTTP</small></button>
+              <div class="packet-token" id="packetToken" aria-hidden="true">▰</div>
+            </div>
+            <div class="event-log" aria-live="polite" id="eventLog"><span class="log-time">00:00</span><span>Select <strong>Send request</strong> to begin.</span></div>
+            <div class="lab-actions"><button class="button primary" id="sendButton" type="button">Send request <span aria-hidden="true">→</span></button><button class="button quiet" id="resetButton" type="button">Reset lab</button></div>
+          </article>
+          <aside class="explain-panel" aria-live="polite">
+            <p class="panel-kicker" id="stageNumber">STAGE 01</p>
+            <h3 id="stageTitle">Your browser creates a request</h3>
+            <p id="stageDescription">You enter a domain name, but networks deliver to IP addresses. The first task is finding where the site lives.</p>
+            <dl class="fact-list" id="stageFacts"><div><dt>Layer</dt><dd>Application</dd></div><div><dt>Data unit</dt><dd>Message</dd></div><div><dt>Example</dt><dd>GET /index.html</dd></div></dl>
+            <div class="mini-terminal"><span class="terminal-prompt">client@lab:~$</span><span id="terminalOutput"> curl https://example.net</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="layers" class="section osi-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 — OSI model</p><h2>Seven layers, one conversation</h2></div>
+          <p>The OSI model is a mental map. Click a layer to see what it contributes as data moves from an application to a cable or radio signal.</p>
+        </div>
+        <div class="osi-layout">
+          <div class="layer-stack" role="tablist" aria-label="OSI layers">
+            <button role="tab" aria-selected="true" aria-controls="layerDetail" class="layer application selected" data-layer="application"><span>7</span><b>Application</b><i>What people use</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer presentation" data-layer="presentation"><span>6</span><b>Presentation</b><i>Format &amp; encrypt</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer session" data-layer="session"><span>5</span><b>Session</b><i>Keep a dialog</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer transport" data-layer="transport"><span>4</span><b>Transport</b><i>Ports &amp; delivery</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer network" data-layer="network"><span>3</span><b>Network</b><i>IP &amp; routing</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer data-link" data-layer="data-link"><span>2</span><b>Data link</b><i>Local delivery</i></button>
+            <button role="tab" aria-selected="false" aria-controls="layerDetail" class="layer physical" data-layer="physical"><span>1</span><b>Physical</b><i>Signals &amp; wires</i></button>
+          </div>
+          <article id="layerDetail" class="layer-detail" role="tabpanel">
+            <p class="panel-kicker" id="layerTag">LAYER 7</p>
+            <h3 id="layerName">Application</h3><p id="layerText">The protocols closest to a user’s program live here. A web browser uses HTTP, while email clients use SMTP or IMAP.</p>
+            <div class="detail-rule"></div>
+            <div class="detail-grid"><div><span>Common protocols</span><strong id="layerProtocols">HTTP · DNS · SMTP</strong></div><div><span>PDU</span><strong id="layerPdu">Data</strong></div><div><span>Remember it as</span><strong id="layerMemory">Services for apps</strong></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="subnet" class="section subnet-section">
+        <div class="subnet-heading"><p class="eyebrow">03 — IPv4 subnetting</p><h2>Turn an address into a network plan</h2><p>Give the calculator an IPv4 address and a CIDR prefix. It will identify the network boundary and the addresses available to hosts.</p></div>
+        <div class="subnet-card">
+          <form id="subnetForm" novalidate>
+            <label>IPv4 address<input id="ipInput" class="mono" value="192.168.10.42" inputmode="decimal" autocomplete="off" aria-describedby="subnetError" /></label>
+            <label>Prefix length<input id="prefixInput" class="mono" value="24" type="number" min="0" max="32" aria-describedby="subnetError" /></label>
+            <button class="button primary" type="submit">Calculate network</button>
+            <p class="form-error" id="subnetError" role="alert"></p>
+          </form>
+          <div class="result-grid" aria-live="polite">
+            <div><span>Subnet mask</span><strong id="maskResult" class="mono">255.255.255.0</strong></div><div><span>Network address</span><strong id="networkResult" class="mono">192.168.10.0</strong></div><div><span>Usable host range</span><strong id="rangeResult" class="mono">192.168.10.1 — .254</strong></div><div><span>Broadcast address</span><strong id="broadcastResult" class="mono">192.168.10.255</strong></div><div><span>Usable hosts</span><strong id="hostResult">254</strong></div>
+          </div>
+          <div class="binary-strip"><span>host bits</span><div id="binaryBar" aria-label="24 network bits and 8 host bits"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>network bits</span></div>
+        </div>
+      </section>
+
+      <section class="quick-check">
+        <div><p class="eyebrow">Quick check</p><h2>Can your device send a packet directly to 8.8.8.8?</h2><p>Use the network address and subnet mask to decide whether a destination is local or needs the default gateway.</p></div>
+        <div class="quiz-actions" id="quizActions"><button class="button quiet" data-answer="yes" type="button">Yes, directly</button><button class="button primary" data-answer="no" type="button">No, use gateway</button><p id="quizFeedback" aria-live="polite"></p></div>
+      </section>
+    </main>
+    <footer><span>NetScope · a focused computer networks lab</span><span>Built for fundamentals → early intermediate</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
